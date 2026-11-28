@@ -1,0 +1,11 @@
+{
+  "name": "inbound-router-demo",
+  "version": "1.0.0",
+  "description": "Inbound form-to-meeting routing demo with a routing trace and a failure simulator",
+  "private": true,
+  "scripts": {
+    "test": "node tests/router.test.js"
+  },
+  "author": "Gabriel Tchumburidze",
+  "license": "MIT"
+}

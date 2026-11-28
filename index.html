@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbound Router Demo | Form to Meeting Routing</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo-dot"></span> Ledgerline <span class="tag">fictional demo company</span></div>
+    <a class="gh" href="https://github.com/Gabbrriell" target="_blank" rel="noopener">by Gabriel Tchumburidze</a>
+  </header>
+
+  <main class="layout">
+    <!-- Visitor side -->
+    <section class="visitor">
+      <div class="hero">
+        <p class="eyebrow">Inbound form-to-meeting demo</p>
+        <h1>See Ledgerline in action</h1>
+        <p class="sub">Fill in the form and if you're a fit you can pick a time with the right rep straight away.</p>
+      </div>
+
+      <div class="card" id="form-card">
+        <form id="demo-form" novalidate>
+          <div class="row">
+            <label>First name<input name="first_name" required autocomplete="given-name"></label>
+            <label>Last name<input name="last_name" required autocomplete="family-name"></label>
+          </div>
+          <label>Work email<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+          <label>Company<input name="company" required autocomplete="organization"></label>
+          <div class="row">
+            <label>Company size
+              <select name="company_size" id="company_size" required>
+                <option value="">Select...</option>
+                <option>1-10</option>
+                <option>11-50</option>
+                <option>51-200</option>
+                <option>201-1000</option>
+                <option>1001-5000</option>
+                <option>5000+</option>
+              </select>
+            </label>
+            <label>Country
+              <select name="country" id="country" required></select>
+            </label>
+          </div>
+          <label>Your role
+            <select name="role" required>
+              <option value="">Select...</option>
+              <option>Sales / RevOps</option>
+              <option>Marketing / Marketing Ops</option>
+              <option>Finance</option>
+              <option>Founder / Executive</option>
+              <option>Student</option>
+              <option>Job seeker</option>
+            </select>
+          </label>
+          <p class="form-error" id="form-error" hidden></p>
+          <button type="submit" class="btn primary">Book a demo</button>
+        </form>
+        <div id="result" hidden></div>
+      </div>
+
+      <div class="samples">
+        <span>Try a sample lead:</span>
+        <button class="chip" data-sample="emea-mm">EMEA mid-market</button>
+        <button class="chip" data-sample="existing">Existing account</button>
+        <button class="chip" data-sample="na-ent">NA enterprise</button>
+        <button class="chip" data-sample="gmail">Gmail address</button>
+        <button class="chip" data-sample="tiny">10-person company</button>
+        <button class="chip" data-sample="unmapped">Country with no rule</button>
+      </div>
+    </section>
+
+    <!-- Under the hood -->
+    <aside class="debug">
+      <div class="panel">
+        <h2>Under the hood</h2>
+        <p class="muted">Why each lead went where it went.</p>
+        <div class="metrics">
+          <div><span id="m-submits">0</span><small>Submissions</small></div>
+          <div><span id="m-routed">0</span><small>Routed</small></div>
+          <div><span id="m-booked">0</span><small>Booked</small></div>
+          <div><span id="m-conv">0%</span><small>Form to meeting</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Break it on purpose</h3>
+        <p class="muted">Turn one on, submit a lead and check the trace.</p>
+        <label class="toggle"><input type="checkbox" data-flag="earlyInit"> Router script runs before the form exists</label>
+        <label class="toggle"><input type="checkbox" data-flag="brokenMapping"> Form field renamed (company_size -> employees)</label>
+        <label class="toggle"><input type="checkbox" data-flag="repDisconnected"> Next rep's calendar disconnected</label>
+        <label class="toggle"><input type="checkbox" data-flag="crmTimeout"> CRM account lookup times out</label>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Routing trace</h3>
+          <button class="link" id="reset">Reset demo</button>
+        </div>
+        <ol id="trace" class="trace"><li class="empty">Submit the form to see the routing decision.</li></ol>
+      </div>
+
+      <div class="panel">
+        <h3 id="payload-title">Submitted payload</h3>
+        <pre id="payload" class="code">{}</pre>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    Portfolio demo. Not affiliated with any vendor. Ledgerline, its reps and accounts are made up, and the calendar is a mock.
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
