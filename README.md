@@ -4,7 +4,7 @@ Someone fills in a "book a demo" form, the router figures out if they're a fit a
 
 I made this while applying for a CSM role at a company that does inbound routing and scheduling. The job description asks for JS/HTML/CSS and a lot of the work is setting up routing and fixing it when it breaks, so I wanted something I could actually show and walk through.
 
-Live version: _(link coming)_
+Live version: https://gabbrriell.github.io/inbound-router-demo/
 
 ![screenshot](docs/screenshot.png)
 
